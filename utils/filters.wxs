@@ -1,0 +1,20 @@
+var meterTypeLabel = function(type) {
+  var map = { water: '水表', electric: '电表', gas: '燃气表' };
+  return map[type] || type;
+};
+
+var formatDate = function(timestamp) {
+  if (!timestamp) return '';
+  var d = getDate(timestamp);
+  var Y = d.getFullYear();
+  var M = (d.getMonth() + 1).toString().padStart(2, '0');
+  var D = d.getDate().toString().padStart(2, '0');
+  var h = d.getHours().toString().padStart(2, '0');
+  var m = d.getMinutes().toString().padStart(2, '0');
+  return Y + '-' + M + '-' + D + ' ' + h + ':' + m;
+};
+
+module.exports = {
+  meterTypeLabel: meterTypeLabel,
+  formatDate: formatDate
+};

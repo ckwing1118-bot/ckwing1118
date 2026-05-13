@@ -1,0 +1,124 @@
+<wxs src="../../utils/filters.wxs" module="filters" />
+
+<view class="page">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view>
+      <text class="page-title">抄表记录</text>
+      <text class="page-subtitle">共 {{stats.total}} 条记录</text>
+    </view>
+    <view class="header-actions">
+      <view class="icon-btn" bindtap="startCapture" data-type="water">
+        <text class="icon-btn-text">＋</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-grid">
+    <view class="stat-card stat-card-total">
+      <view class="stat-icon-wrap">
+        <text class="stat-icon">📊</text>
+      </view>
+      <text class="stat-value">{{stats.total}}</text>
+      <text class="stat-label">全部记录</text>
+    </view>
+    <view class="stat-card stat-card-today">
+      <view class="stat-icon-wrap">
+        <text class="stat-icon">📅</text>
+      </view>
+      <text class="stat-value">{{stats.today}}</text>
+      <text class="stat-label">今日新增</text>
+    </view>
+    <view class="stat-card stat-card-verified">
+      <view class="stat-icon-wrap">
+        <text class="stat-icon">✅</text>
+      </view>
+      <text class="stat-value">{{stats.verified}}</text>
+      <text class="stat-label">已核验</text>
+    </view>
+    <view class="stat-card stat-card-pending">
+      <view class="stat-icon-wrap">
+        <text class="stat-icon">⏳</text>
+      </view>
+      <text class="stat-value">{{stats.pending}}</text>
+      <text class="stat-label">待核验</text>
+    </view>
+  </view>
+
+  <!-- 快速抄表 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">快速抄表</text>
+    </view>
+    <view class="quick-grid">
+      <view class="quick-item" data-type="water" bindtap="startCapture">
+        <view class="quick-icon quick-icon-water">
+          <text>💧</text>
+        </view>
+        <text class="quick-label">水表</text>
+      </view>
+      <view class="quick-item" data-type="electric" bindtap="startCapture">
+        <view class="quick-icon quick-icon-electric">
+          <text>⚡</text>
+        </view>
+        <text class="quick-label">电表</text>
+      </view>
+      <view class="quick-item" data-type="gas" bindtap="startCapture">
+        <view class="quick-icon quick-icon-gas">
+          <text>🔥</text>
+        </view>
+        <text class="quick-label">燃气表</text>
+      </view>
+      <view class="quick-item" bindtap="goToImageCapture">
+        <view class="quick-icon quick-icon-photo">
+          <text>🖼️</text>
+        </view>
+        <text class="quick-label">图片</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近记录 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">最近记录</text>
+      <text class="section-action" wx:if="{{records.length > 0}}" bindtap="goToShare">分享导出 ›</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{records.length === 0}}" class="empty-state">
+      <image class="empty-icon" src="/images/empty.png" mode="aspectFit" wx:if="{{false}}"></image>
+      <text class="empty-icon-placeholder">📭</text>
+      <text class="empty-text">暂无抄表记录</text>
+      <text class="empty-hint">点击上方按钮或底部"拍摄"开始抄表</text>
+    </view>
+
+    <!-- 记录列表 -->
+    <view wx:for="{{records}}" wx:key="id" class="record-card slide-up" data-id="{{item.id}}" bindtap="viewRecord">
+      <view class="record-card-left">
+        <view class="record-type-badge {{item.meterType}}">
+          <text wx:if="{{item.meterType === 'water'}}">💧</text>
+          <text wx:if="{{item.meterType === 'electric'}}">⚡</text>
+          <text wx:if="{{item.meterType === 'gas'}}">🔥</text>
+        </view>
+      </view>
+      <view class="record-card-body">
+        <view class="record-card-top">
+          <text class="record-type-label">{{filters.meterTypeLabel(item.meterType)}}</text>
+          <text class="tag {{item.status === 'verified' ? 'tag-success' : 'tag-warning'}}">
+            {{item.status === 'verified' ? '已核验' : '待核验'}}
+          </text>
+        </view>
+        <view class="record-card-mid">
+          <text class="record-id">#{{item.meterId || '未编号'}}</text>
+          <text class="record-reading">{{item.reading || '未识别'}}</text>
+        </view>
+        <view class="record-card-bottom">
+          <text class="record-time">{{filters.formatDate(item.createdAt)}}</text>
+          <text class="record-source">{{item.sourceType === 'video' ? '🎬 视频' : '📷 照片'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,71 @@
+.share-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.share-card .card-header {
+  background: var(--primary);
+  color: #fff;
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.app-name {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+.record-count {
+  font-size: 22rpx;
+  opacity: 0.9;
+}
+.share-card .card-body {
+  padding: var(--space-4) var(--space-6);
+}
+.record-mini {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.record-mini:last-child {
+  border-bottom: none;
+}
+.mini-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.mini-label {
+  font-size: 22rpx;
+  color: var(--primary-dark);
+  padding: 2rpx 10rpx;
+  background: var(--primary-light);
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+.mini-id {
+  font-size: 20rpx;
+  color: var(--text-hint);
+}
+.mini-reading {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 4rpx;
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.share-card .card-footer {
+  padding: var(--space-3) var(--space-6);
+  background: #FAFAFA;
+  display: flex;
+  justify-content: space-between;
+}
+.footer-text {
+  font-size: 20rpx;
+  color: var(--text-hint);
+}
+.footer-time {
+  font-size: 20rpx;
+  color: var(--text-hint);
+}

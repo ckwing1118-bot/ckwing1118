@@ -1,0 +1,63 @@
+<view class="page">
+  <!-- 原图 -->
+  <view class="card" wx:if="{{imagePath}}">
+    <view class="card-header">
+      <text class="card-title">识别原图</text>
+    </view>
+    <view class="card-body" style="padding:0;">
+      <image class="ocr-source-img" src="{{imagePath}}" mode="aspectFit" />
+    </view>
+  </view>
+
+  <!-- OCR 结果 -->
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">OCR 识别结果</text>
+      <text class="card-confidence" wx:if="{{confidence > 0}}">
+        可信度 {{confidence}}%
+      </text>
+    </view>
+    <view class="card-body">
+      <view class="ocr-field">
+        <text class="ocr-label">原始文本</text>
+        <text class="ocr-value">{{ocrText || '未能识别到文本'}}</text>
+      </view>
+
+      <view class="divider"></view>
+
+      <view class="ocr-field">
+        <text class="ocr-label">提取读数</text>
+        <input class="ocr-reading-input" type="digit" value="{{reading}}" bindinput="onReadingInput"
+          placeholder="手动输入读数" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 手动修正提示 -->
+  <view class="ocr-hint">
+    <text>💡 如果读数不准确，请手动修改后保存</text>
+  </view>
+
+  <!-- 补充信息 -->
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">补充信息</text>
+    </view>
+    <view class="card-body">
+      <view class="form-group">
+        <text class="form-label">表具编号</text>
+        <input class="form-input" value="{{meterId}}" bindinput="onMeterIdInput" placeholder="自动生成或手动输入" />
+      </view>
+      <view class="form-group">
+        <text class="form-label">位置</text>
+        <input class="form-input" value="{{location}}" bindinput="onLocationInput" placeholder="如：3栋201室" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-bar">
+    <button class="btn btn-primary btn-block btn-lg" bindtap="saveResult">✓ 保存记录</button>
+    <button class="btn btn-ghost btn-block" bindtap="retake">重新拍摄</button>
+  </view>
+</view>

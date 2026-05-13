@@ -1,0 +1,68 @@
+.page {
+  padding: var(--space-4);
+  min-height: 100vh;
+}
+
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-10) 0 var(--space-8);
+}
+.profile-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56rpx;
+  margin-bottom: var(--space-4);
+}
+.profile-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.profile-version {
+  font-size: 22rpx;
+  color: var(--text-hint);
+  margin-top: var(--space-1);
+}
+
+.card {
+  margin-bottom: var(--space-4);
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border-light);
+}
+.menu-item:last-child {
+  border-bottom: none;
+}
+.menu-icon {
+  font-size: 32rpx;
+  width: 48rpx;
+}
+.menu-text {
+  flex: 1;
+  font-size: 26rpx;
+  color: var(--text-primary);
+}
+.menu-text.danger-text {
+  color: var(--danger);
+}
+.menu-arrow {
+  font-size: 28rpx;
+  color: var(--text-hint);
+}
+.menu-tag {
+  font-size: 22rpx;
+  color: var(--text-hint);
+  padding: 4rpx 12rpx;
+  background: var(--border-light);
+  border-radius: var(--radius-full);
+}

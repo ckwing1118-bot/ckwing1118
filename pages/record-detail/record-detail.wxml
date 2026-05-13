@@ -1,0 +1,116 @@
+<wxs src="../../utils/filters.wxs" module="filters" />
+
+<view class="page">
+  <!-- 记录头部 -->
+  <view class="detail-header card">
+    <view class="detail-header-left">
+      <view class="detail-meter-icon {{record.meterType}}">
+        <text wx:if="{{record.meterType === 'water'}}">💧</text>
+        <text wx:if="{{record.meterType === 'electric'}}">⚡</text>
+        <text wx:if="{{record.meterType === 'gas'}}">🔥</text>
+      </view>
+      <view class="detail-meter-info">
+        <text class="detail-meter-type">{{meterTypeLabel}}</text>
+        <text class="detail-meter-id">#{{record.meterId || '未编号'}}</text>
+      </view>
+    </view>
+    <view class="detail-header-right">
+      <text class="tag {{record.status === 'verified' ? 'tag-success' : 'tag-warning'}}">
+        {{record.status === 'verified' ? '已核验' : '待核验'}}
+      </text>
+      <text class="detail-confidence" wx:if="{{record.confidence > 0}}">
+        可信度 {{record.confidence}}%
+      </text>
+    </view>
+  </view>
+
+  <!-- 读数展示（大号） -->
+  <view class="reading-hero card">
+    <text class="reading-label">表盘读数</text>
+    <view class="reading-value-wrap">
+      <text class="reading-value">{{record.reading || '未识别'}}</text>
+    </view>
+    <view class="reading-meta">
+      <text>采集方式：{{record.sourceType === 'video' ? '🎬 视频' : '📷 图片'}}</text>
+      <text>{{filters.formatDate(record.createdAt)}}</text>
+    </view>
+  </view>
+
+  <!-- 证据图片 -->
+  <view class="evidence-wrap card" wx:if="{{record.keyFramePath}}">
+    <view class="card-header">
+      <text class="card-title">表盘照片</text>
+      <text class="card-action" bindtap="previewImage">查看原图 ›</text>
+    </view>
+    <view class="card-body" style="padding:0;">
+      <image class="evidence-img" src="{{record.keyFramePath}}" mode="aspectFit" bindtap="previewImage" />
+    </view>
+  </view>
+
+  <!-- 详情表单 -->
+  <view class="detail-form card">
+    <view class="card-header">
+      <text class="card-title">{{editing ? '编辑记录' : '记录详情'}}</text>
+      <text class="card-action" wx:if="{{!editing}}" bindtap="startEdit">编辑</text>
+    </view>
+    <view class="card-body">
+      <view class="form-group">
+        <text class="form-label">表具编号</text>
+        <input class="form-input {{editing ? '' : 'disabled'}}"
+          value="{{editing ? editCache.meterId : record.meterId}}"
+          disabled="{{!editing}}"
+          bindinput="onFieldChange" data-field="meterId"
+          placeholder="输入表具编号" />
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">表盘读数</text>
+        <input class="form-input {{editing ? '' : 'disabled'}}" style="font-size:34rpx;font-weight:700;"
+          value="{{editing ? editCache.reading : record.reading}}"
+          disabled="{{!editing}}"
+          bindinput="onFieldChange" data-field="reading"
+          placeholder="输入读数" type="digit" />
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">位置</text>
+        <input class="form-input {{editing ? '' : 'disabled'}}"
+          value="{{editing ? editCache.location : record.location}}"
+          disabled="{{!editing}}"
+          bindinput="onFieldChange" data-field="location"
+          placeholder="如：3栋201室" />
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">备注</text>
+        <textarea class="form-textarea {{editing ? '' : 'disabled'}}"
+          value="{{editing ? editCache.remark : record.remark}}"
+          disabled="{{!editing}}"
+          bindinput="onFieldChange" data-field="remark"
+          placeholder="可选填写备注信息"></textarea>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮组 -->
+  <view class="action-group">
+    <!-- 编辑模式 -->
+    <view wx:if="{{editing}}">
+      <button class="btn btn-primary btn-block btn-lg" bindtap="saveEdit">✓ 保存修改</button>
+      <button class="btn btn-ghost btn-block" bindtap="cancelEdit">取消</button>
+    </view>
+
+    <!-- 查看模式 -->
+    <view wx:if="{{!editing}}">
+      <button class="btn btn-secondary btn-block" bindtap="verifyRecord">
+        {{record.status === 'verified' ? '↩ 标记为待核验' : '✓ 标记为已核验'}}
+      </button>
+      <button class="btn btn-primary btn-block" style="background:#07C160;" bindtap="shareRecord">
+        📤 分享给好友
+      </button>
+      <button class="btn btn-ghost btn-block" style="color:var(--danger);" bindtap="deleteRecord">
+        删除此记录
+      </button>
+    </view>
+  </view>
+</view>

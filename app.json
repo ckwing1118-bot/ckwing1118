@@ -1,0 +1,47 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/profile/profile",
+    "pages/capture/video/video",
+    "pages/capture/image/image",
+    "pages/capture/ocr-result/ocr-result",
+    "pages/record-detail/record-detail",
+    "pages/share/share"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#1a7d3a",
+    "navigationBarTitleText": "抄表助手",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#0E7C4B",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "记录",
+        "iconPath": "images/tab-record.png",
+        "selectedIconPath": "images/tab-record-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab-profile.png",
+        "selectedIconPath": "images/tab-profile-active.png"
+      }
+    ]
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "获取位置用于标记抄表位置"
+    }
+  },
+  "sitemapLocation": "sitemap.json",
+  "usingComponents": {}
+}

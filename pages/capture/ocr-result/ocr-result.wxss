@@ -1,0 +1,77 @@
+.page {
+  padding: var(--space-4);
+  padding-bottom: calc(100rpx + env(safe-area-inset-bottom));
+}
+
+.card {
+  margin-bottom: var(--space-4);
+}
+
+.ocr-source-img {
+  width: 100%;
+  height: 360rpx;
+  background: #f0f0f0;
+  display: block;
+}
+
+.card-confidence {
+  font-size: 22rpx;
+  color: var(--primary);
+  font-weight: 500;
+  padding: 4rpx 12rpx;
+  background: var(--primary-light);
+  border-radius: var(--radius-full);
+}
+
+/* OCR 字段 */
+.ocr-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.ocr-label {
+  font-size: 22rpx;
+  color: var(--text-hint);
+}
+.ocr-value {
+  font-size: 26rpx;
+  color: var(--text-primary);
+  line-height: 1.6;
+  word-break: break-all;
+}
+.ocr-reading-input {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  padding: 12rpx 16rpx;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius-sm);
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  -webkit-appearance: none;
+}
+.ocr-reading-input:focus {
+  box-shadow: 0 0 0 3rpx rgba(14, 124, 75, 0.1);
+  outline: none;
+}
+
+/* 提示 */
+.ocr-hint {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--warning-light);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-4);
+  font-size: 24rpx;
+  color: #92400E;
+}
+
+/* 按钮 */
+.action-bar {
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+}
+.action-bar .btn {
+  margin-bottom: var(--space-3);
+}

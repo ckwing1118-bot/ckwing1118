@@ -1,0 +1,80 @@
+<wxs src="../../utils/filters.wxs" module="filters" />
+
+<view class="page">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view>
+      <text class="page-title">分享导出</text>
+      <text class="page-subtitle">选择要分享的抄表记录</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{records.length === 0}}">
+    <text class="empty-icon-placeholder">📭</text>
+    <text class="empty-text">暂无记录可分享</text>
+    <text class="empty-hint">先去抄录一些水表电表数据吧</text>
+    <button class="btn btn-primary" style="margin-top:32rpx;padding:16rpx 48rpx;" bindtap="goBack">返回首页</button>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="card" wx:if="{{records.length > 0}}">
+    <view class="card-header">
+      <text class="card-title">选择记录</text>
+      <view class="select-all" bindtap="toggleSelectAll">
+        <text wx:if="{{selectAll}}">取消全选</text>
+        <text wx:if="{{!selectAll}}">全选</text>
+      </view>
+    </view>
+
+    <scroll-view class="select-list" scroll-y>
+      <view wx:for="{{records}}" wx:key="id"
+        class="select-item {{selectedIds.includes(item.id) ? 'selected' : ''}}"
+        data-id="{{item.id}}" bindtap="toggleSelect">
+        <view class="select-check {{selectedIds.includes(item.id) ? 'checked' : ''}}">
+          <text wx:if="{{selectedIds.includes(item.id)}}">✓</text>
+        </view>
+        <view class="select-info">
+          <view class="select-top">
+            <text class="select-type">{{filters.meterTypeLabel(item.meterType)}}</text>
+            <text class="select-id">#{{item.meterId}}</text>
+          </view>
+          <text class="select-location" wx:if="{{item.location}}">{{item.location}}</text>
+        </view>
+        <text class="select-reading">{{item.reading || '—'}}</text>
+      </view>
+    </scroll-view>
+
+    <view class="card-footer" wx:if="{{selectedIds.length > 0}}">
+      <text>已选 {{selectedIds.length}} 条</text>
+      <text class="footer-action" bindtap="clearSelection">清空</text>
+    </view>
+  </view>
+
+  <!-- 导出 JSON 预览 -->
+  <view class="card json-card" wx:if="{{selectedIds.length > 0}}">
+    <view class="card-header">
+      <text class="card-title">导出 JSON</text>
+      <text class="card-action" bindtap="copyJson">📋 复制</text>
+    </view>
+    <view class="json-body">
+      <text class="json-text">{{exportJson}}</text>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="share-bar" wx:if="{{selectedIds.length > 0}}">
+    <view class="share-bar-info">
+      <text class="share-bar-count">{{selectedIds.length}}</text>
+      <text class="share-bar-label">条记录</text>
+    </view>
+    <view class="share-bar-actions">
+      <view class="share-btn share-btn-wechat" bindtap="shareToWechat">
+        <text>💬 微信分享</text>
+      </view>
+      <view class="share-btn share-btn-copy" bindtap="copyJson">
+        <text>📋 复制</text>
+      </view>
+    </view>
+  </view>
+</view>

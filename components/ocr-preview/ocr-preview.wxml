@@ -1,0 +1,16 @@
+<view class="ocr-preview">
+  <view class="preview-header">
+    <text class="title">OCR 识别结果</text>
+    <text class="confidence">可信度: {{confidence}}%</text>
+  </view>
+  <view class="ocr-content">
+    <view class="ocr-row">
+      <text class="label">原始文本</text>
+      <text class="value">{{rawText || '无'}}</text>
+    </view>
+    <view class="ocr-row">
+      <text class="label">提取读数</text>
+      <text class="value reading">{{reading || '无'}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,20 @@
+<wxs src="../../utils/filters.wxs" module="filters" />
+<view class="share-card">
+  <view class="card-header">
+    <text class="app-name">抄表助手</text>
+    <text class="record-count">{{records.length}} 条记录</text>
+  </view>
+  <view class="card-body">
+    <view wx:for="{{records}}" wx:for-item="r" wx:key="id" class="record-mini">
+      <view class="mini-row">
+        <text class="mini-label">{{filters.meterTypeLabel(r.meterType)}}</text>
+        <text class="mini-id">#{{r.meterId}}</text>
+      </view>
+      <text class="mini-reading">{{r.reading}}</text>
+    </view>
+  </view>
+  <view class="card-footer">
+    <text class="footer-text">由抄表助手小程序生成</text>
+    <text class="footer-time">{{exportTime}}</text>
+  </view>
+</view>

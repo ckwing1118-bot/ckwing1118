@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "openapi": []
+  },
+  "triggers": [
+    {
+      "name": "ocrGeneral",
+      "type": "http",
+      "config": {
+        "authType": "ANONYMOUS",
+        "methods": ["POST"]
+      }
+    }
+  ]
+}

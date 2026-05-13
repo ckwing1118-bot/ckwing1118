@@ -1,0 +1,47 @@
+<view class="page">
+  <!-- 页面头部 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">图片采集</text>
+      <text class="section-subtitle">选择来源开始识别表盘读数</text>
+    </view>
+  </view>
+
+  <!-- 选择方式 -->
+  <view class="source-grid">
+    <view class="source-card" bindtap="takePhoto">
+      <view class="source-icon-wrap source-icon-camera">
+        <text class="source-icon">📷</text>
+      </view>
+      <text class="source-title">拍照</text>
+      <text class="source-desc">使用相机拍摄表盘</text>
+    </view>
+    <view class="source-card" bindtap="chooseAlbum">
+      <view class="source-icon-wrap source-icon-album">
+        <text class="source-icon">🖼️</text>
+      </view>
+      <text class="source-title">相册</text>
+      <text class="source-desc">从相册选取照片</text>
+    </view>
+  </view>
+
+  <!-- 图片预览 -->
+  <view class="preview-area" wx:if="{{imagePath}}">
+    <view class="preview-label">
+      <text>已选择图片</text>
+      <text class="preview-action" bindtap="resetImage">重新选择</text>
+    </view>
+    <view class="preview-image-wrap">
+      <image class="preview-image" src="{{imagePath}}" mode="aspectFit" />
+    </view>
+
+    <view class="preview-actions">
+      <button class="btn btn-primary btn-block btn-lg" bindtap="processOcr">
+        🔍 开始识别读数
+      </button>
+      <button class="btn btn-secondary btn-block" bindtap="resetImage">
+        重新选择
+      </button>
+    </view>
+  </view>
+</view>

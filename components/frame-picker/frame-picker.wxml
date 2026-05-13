@@ -1,0 +1,15 @@
+<view class="frame-picker">
+  <view class="picker-header">
+    <text class="title">关键帧选择</text>
+    <text class="count">{{frames.length}} 帧</text>
+  </view>
+  <scroll-view class="frame-list" scroll-x>
+    <view wx:for="{{frames}}" wx:key="index" class="frame-item {{selectedIndex === index ? 'active' : ''}}"
+      bindtap="onSelect" data-index="{{index}}">
+      <image class="frame-img" src="{{item}}" mode="aspectFill"></image>
+      <view class="frame-overlay" wx:if="{{selectedIndex === index}}">
+        <text class="check-mark">✓</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

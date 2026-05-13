@@ -1,0 +1,122 @@
+.page {
+  padding: var(--space-4);
+  padding-bottom: calc(120rpx + env(safe-area-inset-bottom));
+}
+
+/* ===== 记录头部 ===== */
+.detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-6);
+  margin-bottom: var(--space-4);
+}
+.detail-header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.detail-meter-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+}
+.detail-meter-icon.water { background: linear-gradient(135deg, #E0F2FE, #BAE6FD); }
+.detail-meter-icon.electric { background: linear-gradient(135deg, #FEF3C7, #FDE68A); }
+.detail-meter-icon.gas { background: linear-gradient(135deg, #FEE2E2, #FCA5A5); }
+
+.detail-meter-type {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: block;
+}
+.detail-meter-id {
+  font-size: 22rpx;
+  color: var(--text-hint);
+  display: block;
+  margin-top: 2rpx;
+}
+.detail-header-right {
+  text-align: right;
+}
+.detail-confidence {
+  font-size: 20rpx;
+  color: var(--text-hint);
+  display: block;
+  margin-top: 4rpx;
+}
+
+/* ===== 读数展示 ===== */
+.reading-hero {
+  padding: var(--space-6);
+  text-align: center;
+  margin-bottom: var(--space-4);
+  background: linear-gradient(135deg, #F0FDF4, #D1FAE5);
+  border: 1px solid rgba(14, 124, 75, 0.1);
+}
+.reading-label {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: var(--space-3);
+}
+.reading-value-wrap {
+  margin-bottom: var(--space-4);
+}
+.reading-value {
+  font-size: 80rpx;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 4rpx;
+}
+.reading-meta {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-6);
+  font-size: 22rpx;
+  color: var(--text-hint);
+}
+
+/* ===== 证据图片 ===== */
+.evidence-wrap {
+  margin-bottom: var(--space-4);
+  overflow: hidden;
+}
+.evidence-img {
+  width: 100%;
+  height: 360rpx;
+  background: #f0f0f0;
+  display: block;
+}
+
+/* ===== 表单 ===== */
+.detail-form {
+  margin-bottom: var(--space-6);
+}
+
+/* ===== 操作按钮 ===== */
+.action-group {
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+}
+.action-group .btn {
+  margin-bottom: var(--space-3);
+}
+.action-group .btn:last-child {
+  margin-bottom: 0;
+}
+
+/* 卡片 action 覆盖 */
+.card-action {
+  font-size: 24rpx;
+  color: var(--primary);
+  font-weight: 500;
+}
+.card-action:active {
+  opacity: 0.7;
+}
