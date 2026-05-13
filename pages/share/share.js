@@ -1,5 +1,6 @@
 const storage = require('../../services/storage');
 const { formatDate, meterTypeLabel } = require('../../utils/util');
+const { generateXLSX } = require('../../services/excel');
 
 Page({
   data: {
@@ -127,7 +128,81 @@ Page({
     });
   },
 
-  // === 复制 ===
+  // === 导出 XLSX 文件（真实 Excel） ===
+  exportXLSX() {
+    const selected = this.getSelectedRecords();
+    if (selected.length === 0) return;
+
+    wx.showLoading({ title: '生成 Excel...', mask: true });
+
+    try {
+      const headers = ['表计类型', '表具编号', '读数', '位置', '状态', '可信度', '采集时间', '备注'];
+      const rows = selected.map(r => [
+        { water: '水表', electric: '电表', gas: '燃气表' }[r.meterType] || r.meterType,
+        r.meterId || '',
+        r.reading || '',
+        r.location || '',
+        r.status === 'verified' ? '已核验' : '待核验',
+        r.confidence ? r.confidence + '%' : '',
+        formatDate(r.createdAt),
+        r.remark || ''
+      ]);
+
+      const buffer = generateXLSX({
+        sheetName: '抄表记录',
+        headers,
+        rows
+      });
+
+      const fs = wx.getFileSystemManager();
+      const filePath = wx.env.USER_DATA_PATH + '/抄表数据_' + formatDate(new Date()).replace(/[/:]/g, '-') + '.xlsx';
+
+      fs.writeFileSync(filePath, buffer);
+      wx.hideLoading();
+
+      wx.showActionSheet({
+        itemList: ['用其他应用打开', '分享给好友'],
+        success: (res) => {
+          if (res.tapIndex === 0) {
+            wx.openDocument({
+              filePath,
+              fileType: 'xlsx',
+              showMenu: true,
+              success: () => {},
+              fail: () => {
+                wx.showToast({ title: '打开失败，文件已保存', icon: 'none' });
+              }
+            });
+          } else if (res.tapIndex === 1) {
+            wx.shareFileMessage({
+              filePath,
+              fileName: '抄表数据.xlsx',
+              success: () => {},
+              fail: () => {
+                wx.showModal({
+                  title: '分享失败',
+                  content: '微信分享文件仅支持真机',
+                  showCancel: false
+                });
+              }
+            });
+          }
+        },
+        fail: () => {
+          wx.showToast({ title: 'Excel 已生成', icon: 'success' });
+        }
+      });
+    } catch (err) {
+      wx.hideLoading();
+      wx.showModal({
+        title: '生成失败',
+        content: err.message || '请重试',
+        showCancel: false
+      });
+    }
+  },
+
+  // === 其他导出方法 ===
   copyCsv() {
     wx.setClipboardData({
       data: this.data.exportCsv,
@@ -153,40 +228,6 @@ Page({
         wx.showToast({ title: 'JSON 已复制', icon: 'success' });
       }
     });
-  },
-
-  // === 导出 CSV 文件 ===
-  exportCsvFile() {
-    const fs = wx.getFileSystemManager();
-    const filePath = wx.env.USER_DATA_PATH + '/meter_reading_export.csv';
-
-    // 加 BOM 使 Excel 正确识别 UTF-8
-    const bom = '\uFEFF';
-    const content = bom + this.data.exportCsv;
-
-    try {
-      fs.writeFileSync(filePath, content, 'utf8');
-      wx.openDocument({
-        filePath,
-        fileType: 'csv',
-        success: () => {
-          wx.showToast({ title: '导出成功', icon: 'success' });
-        },
-        fail: () => {
-          // 如果不能预览，尝试分享文件
-          wx.shareFileMessage({
-            filePath,
-            fileName: '抄表数据_' + formatDate(new Date()) + '.csv',
-            success: () => {},
-            fail: () => {
-              wx.showToast({ title: '导出失败', icon: 'none' });
-            }
-          });
-        }
-      });
-    } catch (err) {
-      wx.showToast({ title: '文件写入失败', icon: 'none' });
-    }
   },
 
   // === 微信分享（由 button open-type="share" 触发） ===

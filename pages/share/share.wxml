@@ -53,6 +53,16 @@
 
   <!-- 导出操作 -->
   <view class="export-section" wx:if="{{selectedIds.length > 0}}">
+    <view class="export-card card" bindtap="exportXLSX">
+      <view class="export-card-left">
+        <text class="export-icon">📗</text>
+      </view>
+      <view class="export-card-body">
+        <text class="export-card-title">导出为 Excel (.xlsx)</text>
+        <text class="export-card-desc">生成真实的 Excel 文件，可打开/分享</text>
+      </view>
+    </view>
+
     <view class="export-card card" bindtap="copyCsv">
       <view class="export-card-left">
         <text class="export-icon">📊</text>
@@ -70,16 +80,6 @@
       <view class="export-card-body">
         <text class="export-card-title">复制文本（微信粘贴）</text>
         <text class="export-card-desc">格式化文本，可直接发到微信聊天</text>
-      </view>
-    </view>
-
-    <view class="export-card card" bindtap="exportCsvFile">
-      <view class="export-card-left">
-        <text class="export-icon">📁</text>
-      </view>
-      <view class="export-card-body">
-        <text class="export-card-title">导出为 CSV 文件</text>
-        <text class="export-card-desc">保存到手机后用 Excel 打开</text>
       </view>
     </view>
 
