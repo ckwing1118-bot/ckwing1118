@@ -105,7 +105,7 @@
       <button class="btn btn-secondary btn-block" bindtap="verifyRecord">
         {{record.status === 'verified' ? '↩ 标记为待核验' : '✓ 标记为已核验'}}
       </button>
-      <button class="btn btn-primary btn-block" style="background:#07C160;" bindtap="shareRecord">
+      <button class="btn btn-primary btn-block" style="background:#07C160;" open-type="share">
         📤 分享给好友
       </button>
       <button class="btn btn-ghost btn-block" style="color:var(--danger);" bindtap="deleteRecord">

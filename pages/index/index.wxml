@@ -8,7 +8,10 @@
       <text class="page-subtitle">共 {{stats.total}} 条记录</text>
     </view>
     <view class="header-actions">
-      <view class="icon-btn" bindtap="startCapture" data-type="water">
+      <view class="icon-btn" bindtap="goToShare">
+        <text class="icon-btn-text" style="font-size:26rpx;">导出</text>
+      </view>
+      <view class="icon-btn" bindtap="startCapture" data-type="water" style="margin-left:16rpx;">
         <text class="icon-btn-text">＋</text>
       </view>
     </view>

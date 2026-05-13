@@ -113,13 +113,11 @@ Page({
 
   onShareAppMessage() {
     const record = this.data.record;
+    if (!record) return {};
+    const type = { water: '水表', electric: '电表', gas: '燃气表' }[record.meterType] || record.meterType;
     return {
-      title: '抄表记录分享',
-      path: `/pages/record-detail/record-detail?id=${record.id}`,
-      data: {
-        type: 'meter-record',
-        record: JSON.stringify(record)
-      }
+      title: `📊 ${type} 读数: ${record.reading || '未识别'} — 抄表助手`,
+      path: `/pages/record-detail/record-detail?id=${record.id}`
     };
   }
 });

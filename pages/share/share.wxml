@@ -4,15 +4,15 @@
   <!-- 页面头部 -->
   <view class="page-header">
     <view>
-      <text class="page-title">分享导出</text>
-      <text class="page-subtitle">选择要分享的抄表记录</text>
+      <text class="page-title">导出数据</text>
+      <text class="page-subtitle">选择记录后导出为 CSV 或分享到微信</text>
     </view>
   </view>
 
   <!-- 空状态 -->
   <view class="empty-state" wx:if="{{records.length === 0}}">
     <text class="empty-icon-placeholder">📭</text>
-    <text class="empty-text">暂无记录可分享</text>
+    <text class="empty-text">暂无记录可导出</text>
     <text class="empty-hint">先去抄录一些水表电表数据吧</text>
     <button class="btn btn-primary" style="margin-top:32rpx;padding:16rpx 48rpx;" bindtap="goBack">返回首页</button>
   </view>
@@ -51,14 +51,46 @@
     </view>
   </view>
 
-  <!-- 导出 JSON 预览 -->
-  <view class="card json-card" wx:if="{{selectedIds.length > 0}}">
-    <view class="card-header">
-      <text class="card-title">导出 JSON</text>
-      <text class="card-action" bindtap="copyJson">📋 复制</text>
+  <!-- 导出操作 -->
+  <view class="export-section" wx:if="{{selectedIds.length > 0}}">
+    <view class="export-card card" bindtap="copyCsv">
+      <view class="export-card-left">
+        <text class="export-icon">📊</text>
+      </view>
+      <view class="export-card-body">
+        <text class="export-card-title">复制 CSV（Excel 格式）</text>
+        <text class="export-card-desc">粘贴到 Excel/WPS 可直接成表格</text>
+      </view>
     </view>
-    <view class="json-body">
-      <text class="json-text">{{exportJson}}</text>
+
+    <view class="export-card card" bindtap="copyText">
+      <view class="export-card-left">
+        <text class="export-icon">💬</text>
+      </view>
+      <view class="export-card-body">
+        <text class="export-card-title">复制文本（微信粘贴）</text>
+        <text class="export-card-desc">格式化文本，可直接发到微信聊天</text>
+      </view>
+    </view>
+
+    <view class="export-card card" bindtap="exportCsvFile">
+      <view class="export-card-left">
+        <text class="export-icon">📁</text>
+      </view>
+      <view class="export-card-body">
+        <text class="export-card-title">导出为 CSV 文件</text>
+        <text class="export-card-desc">保存到手机后用 Excel 打开</text>
+      </view>
+    </view>
+
+    <view class="export-card card" bindtap="copyJson">
+      <view class="export-card-left">
+        <text class="export-icon">📋</text>
+      </view>
+      <view class="export-card-body">
+        <text class="export-card-title">复制 JSON（开发者）</text>
+        <text class="export-card-desc">结构化数据格式</text>
+      </view>
     </view>
   </view>
 
@@ -69,11 +101,11 @@
       <text class="share-bar-label">条记录</text>
     </view>
     <view class="share-bar-actions">
-      <view class="share-btn share-btn-wechat" bindtap="shareToWechat">
-        <text>💬 微信分享</text>
-      </view>
-      <view class="share-btn share-btn-copy" bindtap="copyJson">
-        <text>📋 复制</text>
+      <button class="share-btn share-btn-wechat" open-type="share" disabled="{{!shareReady}}">
+        💬 微信分享
+      </button>
+      <view class="share-btn share-btn-copy" bindtap="copyText">
+        📋 复制
       </view>
     </view>
   </view>

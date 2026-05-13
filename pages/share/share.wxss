@@ -95,23 +95,48 @@
   color: var(--primary);
 }
 
-/* ===== JSON 预览 ===== */
-.json-card {
-  overflow: hidden;
+/* ===== 导出操作卡片 ===== */
+.export-section {
+  margin-top: var(--space-2);
 }
-.json-body {
-  background: #1E1E2E;
-  padding: var(--space-4);
-  max-height: 360rpx;
-  overflow: scroll;
+.export-card {
+  display: flex;
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  transition: all 0.15s ease;
 }
-.json-text {
-  font-family: 'Menlo', 'Courier New', monospace;
-  font-size: 20rpx;
-  color: #A6E3A1;
-  white-space: pre-wrap;
-  word-break: break-all;
-  line-height: 1.7;
+.export-card:active {
+  transform: scale(0.98);
+  background: var(--primary-light);
+}
+.export-card-left {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: var(--space-4);
+  flex-shrink: 0;
+}
+.export-icon {
+  font-size: 36rpx;
+}
+.export-card-body {
+  flex: 1;
+  min-width: 0;
+}
+.export-card-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: block;
+}
+.export-card-desc {
+  font-size: 22rpx;
+  color: var(--text-hint);
+  display: block;
+  margin-top: 2rpx;
 }
 
 /* ===== 底部操作栏 ===== */
@@ -158,6 +183,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  border: none;
+  line-height: 1.4;
 }
 .share-btn:active {
   transform: scale(0.96);
@@ -165,6 +192,9 @@
 .share-btn-wechat {
   background: #07C160;
   color: #fff;
+}
+.share-btn-wechat[disabled] {
+  opacity: 0.5;
 }
 .share-btn-copy {
   background: var(--primary-light);
