@@ -6,8 +6,6 @@ Page({
   data: {
     mode: 'video',
     hasVideo: false,
-    recording: false,
-    recordTime: 0,
     videoSrc: '',
     frames: [],
     selectedFrame: -1,
@@ -16,113 +14,60 @@ Page({
 
   onLoad(options) {
     const meterType = options.type || 'water';
+    wx.setNavigationBarTitle({ title: { water: '拍摄水表', electric: '拍摄电表', gas: '拍摄燃气表' }[meterType] || '拍摄视频' });
     this.setData({ meterType });
-    this.recordTimer = null;
   },
 
-  onUnload() {
-    this.stopRecordTimer();
-  },
-
-  switchMode(e) {
-    const mode = e.currentTarget.dataset.mode;
-    this.setData({ mode });
-  },
-
-  // === 视频录制 ===
-  toggleRecording() {
-    if (this.data.recording) {
-      this.stopRecording();
-    } else {
-      this.startRecording();
-    }
-  },
-
-  startRecording() {
-    const ctx = wx.createCameraContext();
-    this.cameraContext = ctx;
-
-    ctx.startRecord({
-      success: () => {
-        this.setData({ recording: true, recordTime: 0 });
-        this.startRecordTimer();
-      },
-      fail: () => {
-        wx.showToast({ title: '拍摄失败', icon: 'none' });
-      }
-    });
-  },
-
-  stopRecording() {
-    if (!this.cameraContext) return;
-
-    this.cameraContext.stopRecord({
+  // === 视频录制（使用系统相机） ===
+  recordVideo() {
+    wx.chooseMedia({
+      count: 1,
+      mediaType: ['video'],
+      sourceType: ['camera'],
+      maxDuration: 30,
+      camera: 'back',
       success: (res) => {
-        this.stopRecordTimer();
+        const media = res.tempFiles[0];
         this.setData({
-          recording: false,
           hasVideo: true,
-          videoSrc: res.tempVideoPath
+          videoSrc: media.tempFilePath
         });
         this.videoContext = wx.createVideoContext('recordedVideo');
+      },
+      fail: (err) => {
+        if (err.errMsg.includes('cancel')) return;
+        wx.showToast({ title: '录制失败', icon: 'none' });
       }
     });
   },
 
-  startRecordTimer() {
-    this.stopRecordTimer();
-    this.recordTimer = setInterval(() => {
-      this.setData({ recordTime: this.data.recordTime + 1 });
-    }, 1000);
-  },
-
-  stopRecordTimer() {
-    if (this.recordTimer) {
-      clearInterval(this.recordTimer);
-      this.recordTimer = null;
-    }
-  },
-
-  // === 照片模式 ===
+  // === 拍照模式（使用系统相机） ===
   takePhoto() {
-    const ctx = wx.createCameraContext();
-    ctx.takePhoto({
-      quality: 'high',
+    wx.chooseMedia({
+      count: 1,
+      mediaType: ['image'],
+      sourceType: ['camera'],
+      camera: 'back',
       success: (res) => {
-        const frames = [...this.data.frames, res.tempImagePath];
-        this.setData({ frames, selectedFrame: frames.length - 1, hasVideo: true });
+        const media = res.tempFiles[0];
+        // 照片直接作为帧
+        const frames = [media.tempFilePath];
+        this.setData({
+          frames,
+          selectedFrame: 0,
+          hasVideo: true
+        });
       },
-      fail: () => {
+      fail: (err) => {
+        if (err.errMsg.includes('cancel')) return;
         wx.showToast({ title: '拍照失败', icon: 'none' });
       }
     });
   },
 
   // === 帧提取 ===
-  autoExtractFrames() {
-    wx.showToast({ title: '请拖动进度条后点击截取当前帧', icon: 'none' });
-  },
-
   manualCaptureFrame() {
-    const tempPath = wx.env.USER_DATA_PATH + '/frame_' + Date.now() + '.jpg';
-
-    wx.canvasToTempFilePath({
-      canvas: wx.createOffscreenCanvas({ type: '2d', size: { width: 320, height: 240 } }),
-      x: 0, y: 0, width: 320, height: 240,
-      destWidth: 320, destHeight: 240,
-      filePath: tempPath,
-      success: (res) => {
-        const frames = [...this.data.frames, res.tempFilePath];
-        this.setData({ frames, selectedFrame: frames.length - 1 });
-        wx.showToast({ title: '帧已截取', icon: 'success' });
-      },
-      fail: () => {
-        // 备用方案：直接用视频路径本身
-        const frames = [...this.data.frames, this.data.videoSrc];
-        this.setData({ frames, selectedFrame: frames.length - 1 });
-        wx.showToast({ title: '帧已添加', icon: 'success' });
-      }
-    });
+    wx.showToast({ title: '请使用视频自带截图或拍照模式', icon: 'none' });
   },
 
   selectFrame(e) {
@@ -145,7 +90,7 @@ Page({
 
       const record = createRecord({
         meterType: this.data.meterType,
-        sourceType: this.data.mode,
+        sourceType: this.data.mode === 'image' ? 'image' : 'video',
         sourceFilePath: this.data.videoSrc || framePath
       });
       record.reading = reading;
@@ -163,7 +108,7 @@ Page({
       wx.hideLoading();
       wx.showModal({
         title: '识别失败',
-        content: err.message || '网络错误，请重试',
+        content: err.message || '请重试',
         showCancel: false
       });
     }
@@ -172,16 +117,8 @@ Page({
   retake() {
     this.setData({
       hasVideo: false, videoSrc: '', frames: [],
-      selectedFrame: -1, recordTime: 0
+      selectedFrame: -1
     });
     this.videoContext = null;
-  },
-
-  onCameraError() {
-    wx.showModal({
-      title: '摄像头错误',
-      content: '请检查摄像头权限设置',
-      showCancel: false
-    });
   }
 });

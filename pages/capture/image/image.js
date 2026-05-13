@@ -5,13 +5,27 @@ const storage = require('../../../services/storage');
 Page({
   data: {
     imagePath: '',
-    meterType: 'water'
+    meterType: 'water',
+    showTypePicker: false
   },
 
   onLoad(options) {
     if (options.type) {
       this.setData({ meterType: options.type });
     }
+  },
+
+  showTypeSelector() {
+    this.setData({ showTypePicker: true });
+  },
+
+  selectType(e) {
+    const type = e.currentTarget.dataset.type;
+    this.setData({ meterType: type, showTypePicker: false });
+  },
+
+  hideTypePicker() {
+    this.setData({ showTypePicker: false });
   },
 
   takePhoto() {
@@ -83,5 +97,7 @@ Page({
 
   resetImage() {
     this.setData({ imagePath: '' });
-  }
+  },
+
+  noop() {}
 });

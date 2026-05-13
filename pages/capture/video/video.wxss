@@ -1,184 +1,80 @@
 .capture-page {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ===== 来源选择 ===== */
+.source-section {
+  padding: var(--space-6) var(--space-4);
+}
+.page-header {
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+.page-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: block;
+}
+.page-subtitle {
+  font-size: 26rpx;
+  color: var(--text-hint);
+  margin-top: var(--space-2);
+  display: block;
+}
+.source-grid {
+  display: flex;
+  gap: var(--space-4);
+}
+.source-card {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  background: #0A0A0A;
+  align-items: center;
+  padding: var(--space-8) var(--space-4);
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  transition: all 0.15s ease;
 }
-
-/* ===== 顶部模式切换 ===== */
-.capture-top {
-  padding: var(--space-4);
-  background: #0A0A0A;
+.source-card:active {
+  transform: scale(0.96);
+  box-shadow: var(--shadow-sm);
 }
-.pill-tabs {
-  display: flex;
-  gap: var(--space-2);
-  background: rgba(255,255,255,0.08);
-  padding: 6rpx;
+.source-icon-wrap {
+  width: 120rpx;
+  height: 120rpx;
   border-radius: var(--radius-full);
-  width: fit-content;
-  margin: 0 auto;
-}
-.pill {
   display: flex;
   align-items: center;
-  gap: 8rpx;
-  padding: 10rpx 32rpx;
-  border-radius: var(--radius-full);
-  font-size: 24rpx;
-  color: rgba(255,255,255,0.6);
-  transition: all 0.2s ease;
-}
-.pill.active {
-  background: var(--primary);
-  color: #fff;
-  box-shadow: 0 2rpx 8rpx rgba(14, 124, 75, 0.4);
-}
-.pill:active {
-  opacity: 0.8;
-}
-
-/* ===== 摄像头区域 ===== */
-.camera-wrap {
-  flex: 1;
-  position: relative;
-  overflow: hidden;
-}
-.camera-el {
-  width: 100%;
-  height: 100%;
-  min-height: 700rpx;
-}
-
-/* 摄像头顶部提示 */
-.cam-overlay-top {
-  position: absolute;
-  top: 32rpx;
-  left: 0;
-  right: 0;
-  display: flex;
   justify-content: center;
-  pointer-events: none;
+  margin-bottom: var(--space-4);
 }
-.cam-hint {
-  background: rgba(0,0,0,0.45);
-  backdrop-filter: blur(10px);
-  padding: 10rpx 28rpx;
-  border-radius: var(--radius-full);
+.source-icon-video {
+  background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
 }
-.cam-hint text {
-  color: rgba(255,255,255,0.85);
-  font-size: 24rpx;
+.source-icon-camera {
+  background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
 }
-
-/* 计时器 */
-.cam-timer {
-  position: absolute;
-  top: 100rpx;
-  right: 32rpx;
-  display: flex;
-  align-items: center;
-  gap: 8rpx;
-  background: rgba(0,0,0,0.5);
-  padding: 8rpx 20rpx;
-  border-radius: var(--radius-full);
-  opacity: 0;
-  transition: opacity 0.2s;
+.source-icon {
+  font-size: 52rpx;
 }
-.cam-timer.visible {
-  opacity: 1;
-}
-.timer-dot {
-  width: 14rpx;
-  height: 14rpx;
-  border-radius: 50%;
-  background: var(--danger);
-  animation: pulse 1s ease infinite;
-}
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
-}
-.timer-text {
-  color: #fff;
+.source-title {
   font-size: 28rpx;
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
 }
-
-/* 底部按钮 */
-.cam-bottom {
-  position: absolute;
-  bottom: 64rpx;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* 录制按钮 */
-.record-btn-wrap {
-  position: relative;
-}
-.record-btn {
-  width: 128rpx;
-  height: 128rpx;
-  border-radius: 50%;
-  border: 6rpx solid rgba(255,255,255,0.6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-}
-.record-btn-inner {
-  width: 88rpx;
-  height: 88rpx;
-  border-radius: 50%;
-  background: #fff;
-  transition: all 0.3s ease;
-}
-.record-btn.is-recording {
-  border-color: rgba(239, 68, 68, 0.8);
-}
-.record-btn.is-recording .record-btn-inner {
-  width: 44rpx;
-  height: 44rpx;
-  border-radius: 8rpx;
-  background: var(--danger);
-}
-.record-btn:active {
-  transform: scale(0.92);
-}
-
-/* 拍照按钮 */
-.photo-btn-wrap {
-  position: relative;
-}
-.photo-btn {
-  width: 128rpx;
-  height: 128rpx;
-  border-radius: 50%;
-  border: 6rpx solid rgba(255,255,255,0.6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-}
-.photo-btn-ring {
-  width: 96rpx;
-  height: 96rpx;
-  border-radius: 50%;
-  background: #fff;
-}
-.photo-btn:active {
-  transform: scale(0.92);
+.source-desc {
+  font-size: 22rpx;
+  color: var(--text-hint);
+  text-align: center;
 }
 
 /* ===== 预览区域 ===== */
 .preview-section {
   flex: 1;
-  background: var(--bg);
   padding: var(--space-4);
 }
 .video-wrap {
@@ -223,7 +119,7 @@
   color: var(--text-primary);
 }
 
-/* 帧列表面板 */
+/* 帧列表 */
 .frames-wrap {
   margin-bottom: var(--space-4);
 }

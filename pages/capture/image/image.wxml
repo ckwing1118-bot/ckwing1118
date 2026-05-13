@@ -3,7 +3,39 @@
   <view class="section">
     <view class="section-header">
       <text class="section-title">图片采集</text>
-      <text class="section-subtitle">选择来源开始识别表盘读数</text>
+      <text class="section-subtitle">选择表计类型并开始采集</text>
+    </view>
+
+    <!-- 表计类型选择 -->
+    <view class="type-selector" bindtap="showTypeSelector">
+      <text class="type-selector-label">表计类型</text>
+      <view class="type-selector-value">
+        <text>
+          {{meterType === 'water' ? '💧 水表' : meterType === 'electric' ? '⚡ 电表' : '🔥 燃气表'}}
+        </text>
+        <text class="type-selector-arrow">▼</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 类型选择弹窗 -->
+  <view class="picker-overlay" wx:if="{{showTypePicker}}" bindtap="hideTypePicker">
+    <view class="picker-modal" catchtap="noop">
+      <view class="picker-header">
+        <text class="picker-title">选择表计类型</text>
+      </view>
+      <view class="picker-option" data-type="water" bindtap="selectType">
+        <text class="picker-option-text">💧 水表</text>
+        <text class="picker-check" wx:if="{{meterType === 'water'}}">✓</text>
+      </view>
+      <view class="picker-option" data-type="electric" bindtap="selectType">
+        <text class="picker-option-text">⚡ 电表</text>
+        <text class="picker-check" wx:if="{{meterType === 'electric'}}">✓</text>
+      </view>
+      <view class="picker-option" data-type="gas" bindtap="selectType">
+        <text class="picker-option-text">🔥 燃气表</text>
+        <text class="picker-check" wx:if="{{meterType === 'gas'}}">✓</text>
+      </view>
     </view>
   </view>
 

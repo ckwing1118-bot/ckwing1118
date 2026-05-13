@@ -70,7 +70,7 @@
         </view>
         <text class="quick-label">燃气表</text>
       </view>
-      <view class="quick-item" bindtap="goToImageCapture">
+      <view class="quick-item" data-type="image" bindtap="startCapture">
         <view class="quick-icon quick-icon-photo">
           <text>🖼️</text>
         </view>

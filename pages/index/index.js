@@ -19,17 +19,17 @@ Page({
 
   startCapture(e) {
     const meterType = e.currentTarget.dataset.type;
-    wx.navigateTo({
-      url: `/pages/capture/video/video?type=${meterType}`
-    });
+    if (meterType === 'image') {
+      wx.navigateTo({ url: '/pages/capture/image/image' });
+    } else {
+      wx.navigateTo({
+        url: `/pages/capture/video/video?type=${meterType}`
+      });
+    }
   },
 
   goToShare() {
     wx.navigateTo({ url: '/pages/share/share' });
-  },
-
-  goToImageCapture() {
-    wx.navigateTo({ url: '/pages/capture/image/image' });
   },
 
   viewRecord(e) {

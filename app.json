@@ -40,6 +40,9 @@
   "permission": {
     "scope.userLocation": {
       "desc": "获取位置用于标记抄表位置"
+    },
+    "scope.camera": {
+      "desc": "拍摄表盘照片和录制视频用于抄表数据采集"
     }
   },
   "sitemapLocation": "sitemap.json",
